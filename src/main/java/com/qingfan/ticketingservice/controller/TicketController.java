@@ -45,5 +45,20 @@ public class TicketController {
         return ResponseEntity.ok(dto);
     }
 
+    @GetMapping
+    public ResponseEntity<GenerateTicketResponseDto> getByOrderId(@RequestParam String orderId,
+                                                                  @RequestParam String priceId) {
+        Ticket ticket = ticketService.getByOrderIdAndPriceId(orderId, priceId);
+        GenerateTicketResponseDto dto = GenerateTicketResponseDto.builder()
+                .ticketHash(ticket.getTicketHash())
+                .status(ticket.getStatus())
+                .createdAt(ticket.getCreatedAt())
+                .orderId(ticket.getOrder().getId())
+                .priceId(ticket.getPrice().getId())
+                .build();
+
+        return ResponseEntity.ok(dto);
+    }
+
 
 }

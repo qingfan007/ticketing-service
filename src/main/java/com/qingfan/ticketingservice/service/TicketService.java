@@ -64,4 +64,9 @@ public class TicketService {
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found!"));
     }
 
+    public Ticket getByOrderIdAndPriceId(String orderId, String priceId) {
+        return ticketRepository.findFirstByOrderIdAndPriceId(orderId, priceId)
+                .orElseThrow(() -> new IllegalArgumentException("Ticket not found!"));
+    }
+
 }
